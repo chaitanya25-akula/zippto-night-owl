@@ -1,11 +1,14 @@
+import io
+import zipfile
 import pandas as pd
 import numpy as np
 
-orders = pd.read_csv("data/orders.csv")
-stores = pd.read_csv("data/stores.csv")
-rider = pd.read_csv("data/cost_rider_by_hour.csv")
-experiment = pd.read_csv("data/experiment_assignment.csv")
-
+outer = zipfile.ZipFile("orders.zip (1).zip")
+inner = zipfile.ZipFile(io.BytesIO(outer.read(outer.namelist()[0])))
+orders = pd.read_csv(inner.open(inner.namelist()[0]))
+stores = pd.read_csv("stores.csv")
+rider = pd.read_csv("cost_rider_by_hour.csv")
+experiment = pd.read_csv("experiment_assignment.csv")
 # legacy_pos timestamps are UTC, app timestamps are IST
 orders["dt_ist"] = pd.NaT
 legacy = orders["source_system"] == "legacy_pos"
